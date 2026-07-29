@@ -17,6 +17,7 @@ library(tidyverse)
 library(raster)
 library(corrr)
 library(viridis)
+library(sjPlot)
 library(cowplot)
 library(betareg)
 library(DataCombine)
@@ -24,11 +25,13 @@ library(performance)
 library(ggh4x)
 library(spaMM)
 library(igraph)
+library(bbmle)
+
 
 ########################################################################################################################
 #setwd("~/Dropbox/Users/matthewdouglasgreen/Dropbox/Manuscipts/Protist_Meta_Spatial_structure/Synthesis_Spatial_Portist")
 getwd()
-Data=read.csv("~/Dropbox/Manuscipts/Protist_Meta_Spatial_structure/Synthesis_Spatial_Portist/Data/upd.datas.all.csv")
+Data=read.csv("~/Dropbox/Manuscipts/Protist_Meta_Spatial_structure/Synthesis_Spatial_Protist/Data/upd.datas.all.csv")
 summary(Data)
 str(Data)
 
@@ -184,6 +187,9 @@ loc.all <- Data %>%
     prey.oc = mean(prey.oc, na.rm = TRUE),
     pred.oc = mean(pred.oc, na.rm = TRUE),
     
+    prey.sum.oc = sum(prey.oc > 0, na.rm = TRUE),
+    pred.sum.oc = sum(pred.oc > 0, na.rm = TRUE),
+    
     prey.minimia = min(prey.density),
     pred.minimia = min(pred.density),
     
@@ -291,3 +297,30 @@ loc.all <- Data %>%
     .keep_all=TRUE
   )
 #############################################################################################################################
+
+########################################################################################################################
+# Shared presence/absence + lagged-occupancy prep
+# (moved here from s4/s5 so s2/s4/s5 no longer have a circular dependency;
+#  arrange() only affects row order, not the group-wise summaries built downstream)
+Datazz <- Data %>%
+  unite("newID", media:predator, bottle, remove = FALSE) %>%
+  arrange(newID, year)
+
+all_pa_dataz <- Datazz %>%
+  group_by(newID, volume.L, structure, replicate, bottle, productivity, bottle.number,
+           connectivity, predator, prey, network.syn.lap, media, year, number.bottles,
+           nghbr.connect, Prey.disp.rate, Prey.growth.rate, Prey.K.cap, Pred.attack.rate,
+           Pred.size, Prey.size) %>%
+  summarise(prey.occupancy = mean(prey.oc), pred.occupancy = mean(pred.oc), .groups = "drop")
+
+new_pa_datas <- Datazz %>%
+  group_by(newID) %>%
+  mutate(`pred.oc-1` = lag(pred.oc)) %>%
+  ungroup()
+
+newer_pa_datas <- new_pa_datas %>%
+  group_by(newID) %>%
+  mutate(`prey.oc-1` = lag(prey.oc)) %>%
+  ungroup()
+#############################################################################################################################
+

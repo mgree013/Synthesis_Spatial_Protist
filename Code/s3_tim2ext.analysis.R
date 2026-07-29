@@ -104,7 +104,7 @@ e8<-loc.all%>%
   theme_bw()+ theme(panel.grid.major = element_blank(),panel.grid.minor = element_blank(),panel.border = element_rect(colour = "black"))+
   theme(legend.position = "none")
 
-plot_grid(e1,p1,e2,e4,e5,p5,e6,e8, nrow=2)
+cowplot::plot_grid(e1,p1,e2,e4,e5,p5,e6,e8, nrow=2)
 
 
 loc.all%>%
@@ -132,8 +132,8 @@ mod0<-glm(y~as.factor(productivity),family=poisson(link="log"),data=loc.all)
 mod1<-glm(y~log.number.bottles,family=poisson(link="log"),data=loc.all)
 mod2<-glm(y~nghbr.connect,family=poisson(link="log"),data=loc.all)
 mod3<-glm(y~as.factor(predator),family=poisson(link="log"),data=loc.all)
-mod15<-glm(y~as.factor(data_source),family=poisson(link="log"),data=loc.all)
-summary(mod15)
+# mod15<-glm(y~as.factor(data_source),family=poisson(link="log"),data=loc.all)  # 'data_source' column not present in loc.all
+# summary(mod15)
 mod4<-glm(y~as.factor(productivity)+log.number.bottles,family=poisson(link="log"),data=loc.all)
 mod5<-glm(y~as.factor(productivity)+nghbr.connect,family=poisson(link="log"),data=loc.all)
 mod6<-glm(y~as.factor(productivity)+as.factor(predator),family=poisson(link="log"),data=loc.all)
@@ -212,7 +212,7 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+nghbr.connect+as.factor(
 summary(mod14)
 nullmod<-glm(y~1,family=poisson(link="log"),data=loc.all)
 
-reported.table2 <- bbmle::AICtab(mod15,mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
 reported.table2
 
 plot_model(mod14)
@@ -275,7 +275,7 @@ p3<-reg.all%>%
   scale_x_discrete(drop=FALSE)+
   stat_count(geom = "text", colour = "black", size = 3.5,
              aes(label = ..count..),position=position_dodge(width=0.9), vjust=-0.25)+
-  scale_fill_manual(values=c("#FDE725FF")) +
+  scale_fill_manual(values=c("#FDE725FF","#440154FF"), drop=FALSE) +
   ggtitle("c)") +
   ylab("Total Number of Regional Prey Extinctions")+ylim(0,120)+xlab("")+
   theme_bw()+ theme(panel.grid.major = element_blank(),panel.grid.minor = element_blank(),panel.border = element_rect(colour = "black"))+
@@ -293,6 +293,6 @@ p4<-reg.all%>%
   theme(legend.position = "none")
 
 
-plot_grid(p1,p2,p3,p4, nrow=2)
+cowplot::plot_grid(p1,p2,p3,p4, nrow=2)
 
 ################################################################################################################################################

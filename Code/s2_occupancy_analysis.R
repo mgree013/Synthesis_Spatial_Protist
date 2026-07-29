@@ -118,7 +118,7 @@ opp2<-occupnacy%>%
   theme(axis.line = element_line(colour = "black"),panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
         panel.border = element_blank(),panel.background = element_blank())+ theme(legend.position = "none")+ theme(axis.text.x = element_text(face = "italic"))
 
-plot_grid(op2,opp2,a,c,op1,opp1,d,f,nrow=2)
+cowplot::plot_grid(op2,opp2,a,c,op1,opp1,d,f,nrow=2)
 
 
 ################################################################################################################################################
@@ -250,7 +250,7 @@ Ext_col_data_network<-newer_pa_datas%>%
   summarise(prey.dens=sum(ln.prey),pred.dens=sum(ln.pred),
             total.vol=sum(volume.L),
             av.nghbr.connect=mean(nghbr.connect),
-            prey.net.oc=if_else(prey.oc>0,1,0),pred.net.oc=if_else(pred.oc>0,1,0))%>%
+            prey.net.oc=if_else(sum(prey.oc)>0,1,0),pred.net.oc=if_else(sum(pred.oc)>0,1,0))%>%
   ungroup()%>%
   mutate(prey.unoccupied=if_else(prey.net.oc==1,0,1),prey.occupied=if_else(prey.net.oc==1,1,0),
          pred.unoccupied=if_else(pred.net.oc==1,0,1),pred.occupied=if_else(pred.net.oc==1,1,0))%>%
@@ -351,7 +351,7 @@ f<-Ext_col_data_network%>%
         panel.border = element_blank(),panel.background = element_blank())#+ theme(legend.position = "none")
 
 
-plot_grid(prey.a,prey.atk.a,a,c,pred.a,pred.atk.a,d,f,nrow=2)
+cowplot::plot_grid(prey.a,prey.atk.a,a,c,pred.a,pred.atk.a,d,f,nrow=2)
 
 
 ##########################################################################

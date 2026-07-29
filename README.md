@@ -30,18 +30,19 @@ by earlier ones.
 
 | Script | Depends on | Creates |
 |---|---|---|
-| `s0_load_data.R` | raw CSV | `Data`, `reg.all`, `reg.ext`, `loc.all` |
+| `s0_load_data.R` | raw CSV | `Data`, `reg.all`, `reg.ext`, `loc.all`, `Datazz`, `new_pa_datas`, `newer_pa_datas`, `all_pa_dataz` |
 | `s1_plot_struct_syn.R` | none (standalone) | Fig. 1 network diagrams, `synch.datas` |
-| `s2_occupancy_analysis.R` | `newer_pa_datas`, `all_pa_dataz` (from s4/s5) | `occupnacy`, `Ext_col_data_network`, Fig. 3 & S2, Table S2 model sets |
+| `s2_occupancy_analysis.R` | `newer_pa_datas`, `all_pa_dataz` (s0) | `occupnacy`, `Ext_col_data_network`, Fig. 3 & S2, Table S2 model sets |
 | `s3_tim2ext_analysis.R` | `loc.all`, `reg.all` (s0) | Fig. 2 & S1, Table S1 model sets |
-| `s4_ext_col_analysis.R` | `Data`, `all_pa_dataz` (s5) | `Datazz`, `new_pa_datas`, `newer_pa_datas`, `Ext_col_data`, Fig. 4, 5 & S3, Table S3 model sets |
-| `s5_predicted_occupancy.R` | `Data`, `occupnacy` (s2), `reg.all` (s0) | `all_pa_dataz`, `Ext_col_data`, `pred_Ext_col_data`, `pred_network`, Fig. 6, Table S4 model sets |
+| `s4_ext_col_analysis.R` | `newer_pa_datas` (s0) | `Ext_col_data`, Fig. 4, 5 & S3, Table S3 model sets |
+| `s5_predicted_occupancy.R` | `newer_pa_datas`, `all_pa_dataz`, `reg.all` (s0), `occupnacy` (s2) | `Ext_col_data`, `pred_Ext_col_data`, `pred_network`, Fig. 6, Table S4 model sets |
 | `s6_trophic_anaysis.R` | `loc.all` (s0) | Fig. 7, Table 2 model sets |
 
-**Practical run order** (resolves the circular s2/s4/s5 references above): `s0` → `s4`
-(through `newer_pa_datas`) → `s5` (through `all_pa_dataz`) → `s2` → rest of `s5` → `s3` →
-`s6`. Consider consolidating shared prep (`Datazz`, `new_pa_datas`, `newer_pa_datas`,
-`all_pa_dataz`) into `s0` or a dedicated prep script to remove this ambiguity going forward.
+**Run order:** the scripts run straight through in numeric order `s0` → `s1` → `s2` → `s3` →
+`s4` → `s5` → `s6`. The shared presence/absence + lagged-occupancy prep (`Datazz`,
+`new_pa_datas`, `newer_pa_datas`, `all_pa_dataz`) is now built once in `s0`, so `s2`/`s4`/`s5`
+no longer have a circular dependency. The only cross-script dependency is `s5` using
+`occupnacy` from `s2`, which is satisfied because `s2` runs before `s5`.
 
 ---
 
@@ -111,7 +112,7 @@ per-bottle fractional occupancy, extinction timing, persistence, CV, and species
 > collapsing `prey.oc`/`pred.oc` to 0/1 instead of true fractional occupancy. Fixed by using
 > explicit column-name vectors in every `unite()` call.
 
-### `Datazz`, `new_pa_datas`, `newer_pa_datas` (s4)
+### `Datazz`, `new_pa_datas`, `newer_pa_datas` (s0)
 Add lagged occupancy columns (`pred.oc-1`, `prey.oc-1`) per bottle to detect day-to-day
 colonization/extinction transitions.
 
@@ -120,7 +121,7 @@ colonization/extinction transitions.
 ### `Ext_col_data` (s4, s5) — colonization/extinction transition probabilities per bottle,
 including `pred.prey.oc`/`pred.pred.oc`: predicted equilibrium occupancy from a Levins-style
 metapopulation model.
-### `all_pa_dataz` (s5) — bottle-level observed occupancy + covariates lookup
+### `all_pa_dataz` (s0) — bottle-level observed occupancy + covariates lookup
 ### `pred_Ext_col_data` (s5) — local-scale predicted-vs-observed occupancy table (feeds Fig. 6c-h)
 ### `pred_network` (s5) — network-scale predicted-vs-observed occupancy table (feeds Fig. 6a,b)
 ### `loc.all.plot` + trophic-pair subsets (s6) — relabeled `loc.all` split by predator-prey
@@ -136,11 +137,12 @@ pair and productivity level, feeding Fig. 7 / Table 2.
    these depend on column order in `Data` and will silently include/exclude the wrong
    columns if the source CSV's column order ever changes. Use explicit `c(col1, col2, ...)`
    instead.
-3. **`s2`, `s4`, `s5` have circular-looking dependencies** — see run-order note above.
-   Recommend refactoring shared data prep into `s0` or a dedicated shared-prep script.
-4. **`raster::cv()`** is used for coefficient of variation; `raster` also masks
-   `dplyr::select`, `dplyr::filter`, etc. — prefix with `dplyr::` where needed to avoid
-   silent function-masking bugs after package updates.
+3. **~~`s2`, `s4`, `s5` circular dependency~~ — RESOLVED.** Shared prep (`Datazz`,
+   `new_pa_datas`, `newer_pa_datas`, `all_pa_dataz`) is now built once in `s0`, so the
+   scripts run straight through in numeric order `s0` → `s6` with no priming step.
+4. **`raster::cv()`** was replaced with an inline `sd()/mean()` coefficient of variation in
+   `s0` (the `raster`/`terra` stack no longer needs to load). If you reintroduce `raster`,
+   note it masks `dplyr::select`, `dplyr::filter`, etc. — prefix with `dplyr::` where needed.
 5. **Figure/table comments have now been corrected and added** throughout all scripts to
    match the current manuscript numbering (previously several were missing, mislabeled, or
    used generic variable names with no indication of which manuscript output they fed).

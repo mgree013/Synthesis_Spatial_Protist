@@ -1,0 +1,26 @@
+Package: SynthesisSpatialProtist
+Title: Synthesizing the Effects of Spatial Network Structure on Predator-Prey Dynamics
+Version: 1.0.0
+Authors@R: c(
+    person("Matthew Douglas", "Green", role = c("aut", "cre")),
+    person("Kurt E.", "Anderson", role = "aut"))
+Description: Analysis code for the spatial protist metacommunity synthesis,
+    covering data loading, occupancy, extinction/colonization, time-to-extinction,
+    predicted occupancy, and trophic analyses (scripts s0-s6).
+License: file LICENSE
+Encoding: UTF-8
+Imports:
+    betareg,
+    bbmle,
+    corrr,
+    cowplot,
+    DataCombine,
+    ggh4x,
+    ggplot2,
+    igraph,
+    performance,
+    raster,
+    sjPlot,
+    spaMM,
+    tidyverse,
+    viridis

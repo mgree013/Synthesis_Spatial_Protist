@@ -2,20 +2,7 @@
 
 #Figure 4 and 5, Table S3; Fig. S3
 ##############################################################################################################################
-Datazz <- Data %>%
-  unite("newID", media:predator, bottle, remove = FALSE) %>%
-  arrange(newID, year)
-
-new_pa_datas <- Datazz %>%
-  group_by(newID) %>%
-  mutate(`pred.oc-1` = lag(pred.oc)) %>%
-  ungroup()
-
-newer_pa_datas <- new_pa_datas %>%
-  group_by(newID) %>%
-  mutate(`prey.oc-1` = lag(prey.oc)) %>%
-  ungroup()
-
+# Datazz / new_pa_datas / newer_pa_datas are now built in s0_load_data.R
 Ext_col_data<-newer_pa_datas%>%
   #filter(structure=="isolated")%>%
   #filter(day >0)%>%
@@ -83,7 +70,7 @@ supp.b<-Ext_col_data%>%
   theme_bw()+ theme(panel.grid.major = element_blank(),panel.grid.minor = element_blank(),panel.border = element_rect(colour = "black"))+
   theme(legend.position = "none")
 
-plot_grid(supp.a, supp.b)
+cowplot::plot_grid(supp.a, supp.b)
 
 dog<-aov(extinction_prob_prey~as.factor(Local_volume),Ext_col_data)
 summary(dog)
@@ -211,7 +198,7 @@ prey.ext.atk.plot<-Ext_col_data%>%
         panel.border = element_blank(),panel.background = element_blank())+ theme(legend.position = "none")+ theme(axis.text.x = element_text(face = "italic"))
 
 #Figure 5
-plot_grid(prey.ext.plot,prey.ext.atk.plot,a,c,pred.ext.plot,pred.ext.atk.plot,d,f, nrow=2)
+cowplot::plot_grid(prey.ext.plot,prey.ext.atk.plot,a,c,pred.ext.plot,pred.ext.atk.plot,d,f, nrow=2)
 
 #Colonization Plots
 
@@ -294,7 +281,7 @@ f<-Ext_col_data%>%
         panel.border = element_blank(),panel.background = element_blank())#+ theme(legend.position = "none")
 
 #Figure 4
-plot_grid(prey.col.plot,prey.col.atk.plot,a,c,pred.col.plot,pred.col.atk.plot,d,f, nrow=2)
+cowplot::plot_grid(prey.col.plot,prey.col.atk.plot,a,c,pred.col.plot,pred.col.atk.plot,d,f, nrow=2)
 
 ################################################################################################################################################
 ################################################################################################################################################

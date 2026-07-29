@@ -3,24 +3,7 @@
 #Figure 6 and Table S4
 ###########################################################################################################################################################################
 #1)Local Scale
-Datazz<-Data%>%
-  unite("newID", media:predator,bottle, remove=FALSE)
-
-all_pa_dataz<-Datazz%>%
-  group_by(newID,volume.L,structure,replicate,bottle,productivity,bottle.number,connectivity,predator,prey,network.syn.lap,media,year, number.bottles,nghbr.connect, Prey.disp.rate,Prey.growth.rate,Prey.K.cap,Pred.attack.rate,Pred.size,Prey.size)%>%
-  summarise(prey.occupancy =mean(prey.oc), pred.occupancy= mean(pred.oc))
-
-
-new_pa_datas <- Datazz %>%
-  group_by(newID) %>%
-  mutate(`pred.oc-1` = lag(pred.oc)) %>%
-  ungroup()
-
-newer_pa_datas <- new_pa_datas %>%
-  group_by(newID) %>%
-  mutate(`prey.oc-1` = lag(prey.oc)) %>%
-  ungroup()
-
+# Datazz / all_pa_dataz / new_pa_datas / newer_pa_datas are now built in s0_load_data.R
 Ext_col_data<-newer_pa_datas%>%
   #filter(structure=="isolated")%>%
   filter(day < 75)%>%
@@ -75,7 +58,7 @@ pred_Ext_col_data<-Ext_col_data%>%
   filter(colonization_prob_prey<1)%>%
   filter(extinction_prob_pred>0)%>%
   filter(extinction_prob_pred<1)%>%
-  filter(extinction_prob_pred>0)%>%
+  filter(extinction_prob_prey>0)%>%
   filter(extinction_prob_prey<1)
 
 dog<-betareg(prey.oc~pred.prey.oc, data=pred_Ext_col_data)
@@ -194,7 +177,7 @@ predf<-pred_Ext_col_data%>%
   labs(x="Predator Observed Occupancy",y="Predator Extinction Probability")+
   theme(axis.line = element_line(colour = "black"),panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
         panel.border = element_blank(),panel.background = element_blank())#+ theme(legend.position = "none")
-plot_grid(preda,predb,predc,predd,prede,predf, nrow=3)
+cowplot::plot_grid(preda,predb,predc,predd,prede,predf, nrow=3)
 
 ################################################################################################################################################
 #2) Network level
@@ -256,12 +239,11 @@ predb_net<-pred_network%>%
   theme(axis.line = element_line(colour = "black"),panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
         panel.border = element_blank(),panel.background = element_blank())#+ theme(legend.position = "none")
 
-plot_grid(preda_net,predb_net)
+cowplot::plot_grid(preda_net,predb_net)
 
 Ext_col_data_network_analysis<-pred_network%>%
-  filter(pred.prey.oc>0 & pred.prey.oc<1)
-  #filter(prey.oc>0 & prey.oc<1)
-  #filter(pred.pred.oc>0 & pred.pred.oc<1)
+  filter(pred.prey.oc>0 & pred.prey.oc<1)%>%
+  filter(pred.pred.oc>0 & pred.pred.oc<1)
   
 dog<-betareg(pred.prey.oc~prey.oc, data=Ext_col_data_network_analysis)
 dog1<-betareg(pred.prey.oc~1, data=Ext_col_data_network_analysis)
@@ -280,4 +262,4 @@ pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
 ##############################################################################################################################
 #Predicted prey and predator occupancy at network level and local  scales
 #Figure 6
-plot_grid(preda_net,predb_net,preda,predb,predc,predd,prede,predf,nrow=4)
+cowplot::plot_grid(preda_net,predb_net,preda,predb,predc,predd,prede,predf,nrow=4)

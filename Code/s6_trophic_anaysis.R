@@ -1,6 +1,6 @@
 #Trophic Analysis
 
-#Figure 8 and Table 2
+#Figure 7 and Table 2
 ##############################################################################################################################
 
 loc.all%>%
@@ -40,6 +40,27 @@ loc.all.plot%>%
   theme_bw()+ theme(panel.grid.major = element_blank(),panel.grid.minor = element_blank(),panel.border = element_rect(colour = "black"))+
   theme(legend.position = "none")+facet_nested(Nester+ pred.attack~ Nester.2+ productivity)+ theme(strip.text.y = element_text(face = "italic"))
   
+#Organaize pred/prod combos (needed by the plots below and the GLMs further down)
+did_para_high<-loc.all%>%
+  filter(productivity==1.28)%>%
+  filter(pred.attack>0.48)
+
+did_para_low<-loc.all%>%
+  filter(productivity=="0.56")%>%
+  filter(pred.attack>0.48)
+
+did_colp_med<-loc.all%>%
+  filter(productivity=="0.76")%>%
+  filter(pred.attack=="0.4272")
+
+eup_tetra_high<-loc.all%>%
+  filter(productivity=="1.28")%>%
+  filter(pred.attack=="0.31925")
+
+eup_tetra_low<-loc.all%>%
+  filter(productivity=="0.56")%>%
+  filter(pred.attack=="0.31925")
+
 #take2
 d1<-did_para_high%>%
   ggplot(aes(x=pred.oc,y=prey.oc))+
@@ -86,28 +107,6 @@ e2<-eup_tetra_low%>%
 ##############################################################################################################################
 
 #Analysis
-
-#Organaize pred/prod combos
-did_para_high<-loc.all%>%
-  filter(productivity==1.28)%>%
-  filter(Pred.attack.rate>0.48)
-
-did_para_low<-loc.all%>%
-  filter(productivity=="0.56")%>%
-  filter(Pred.attack.rate>0.48)
-
-did_colp_med<-loc.all%>%
-  filter(productivity=="0.76")%>%
-  filter(Pred.attack.rate=="0.4272")
-
-eup_tetra_high<-loc.all%>%
-  filter(productivity=="1.28")%>%
-  filter(Pred.attack.rate=="0.31925")
-
-eup_tetra_low<-loc.all%>%
-  filter(productivity=="0.56")%>%
-  filter(Pred.attack.rate=="0.31925")
-
 
 #GLMS
 #Did Para High
