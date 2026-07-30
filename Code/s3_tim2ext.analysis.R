@@ -245,7 +245,7 @@ r22<-as.data.frame(r2, ncol=1)
 r22
 
 #Appendix S1 Figure 1
-p1<-loc.all%>%
+s1a<-loc.all%>%
   ggplot(aes(x=prey.ext,fill=prey.ext))+
   geom_bar(stat="count")+
   stat_count(geom = "text", colour = "black", size = 3.5,
@@ -256,7 +256,7 @@ p1<-loc.all%>%
   theme_bw()+ theme(panel.grid.major = element_blank(),panel.grid.minor = element_blank(),panel.border = element_rect(colour = "black"))+
   theme(legend.position = "none")
 
-p2<-loc.all%>%
+s1b<-loc.all%>%
   ggplot(aes(x=pred.ext,fill=pred.ext))+
   geom_bar(stat="count")+
   stat_count(geom = "text", colour = "black", size = 3.5,
@@ -269,7 +269,7 @@ p2<-loc.all%>%
 
 reg.all$reg.prey.ext<-factor(reg.all$reg.prey.ext, levels = c( "Extinctions","No Extinctions"))
 
-p3<-reg.all%>%
+s1c<-reg.all%>%
   ggplot(aes(x=reg.prey.ext,fill=reg.prey.ext))+
   geom_bar(stat="count")+
   scale_x_discrete(drop=FALSE)+
@@ -281,7 +281,7 @@ p3<-reg.all%>%
   theme_bw()+ theme(panel.grid.major = element_blank(),panel.grid.minor = element_blank(),panel.border = element_rect(colour = "black"))+
   theme(legend.position = "none")
 
-p4<-reg.all%>%
+s1d<-reg.all%>%
   ggplot(aes(x=reg.pred.ext,fill=reg.pred.ext))+
   geom_bar(stat="count")+
   stat_count(geom = "text", colour = "black", size = 3.5,
@@ -293,6 +293,6 @@ p4<-reg.all%>%
   theme(legend.position = "none")
 
 
-cowplot::plot_grid(p1,p2,p3,p4, nrow=2)
+cowplot::plot_grid(s1a,s1b,s1c,s1d, nrow=2)
 
 ################################################################################################################################################

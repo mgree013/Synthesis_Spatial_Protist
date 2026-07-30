@@ -184,11 +184,11 @@ loc.all <- Data %>%
     
     meta.size = mean(number.bottles),
     
-    prey.oc = mean(prey.oc, na.rm = TRUE),
-    pred.oc = mean(pred.oc, na.rm = TRUE),
-    
     prey.sum.oc = sum(prey.oc > 0, na.rm = TRUE),
     pred.sum.oc = sum(pred.oc > 0, na.rm = TRUE),
+    
+    prey.oc = mean(prey.oc, na.rm = TRUE),
+    pred.oc = mean(pred.oc, na.rm = TRUE),
     
     prey.minimia = min(prey.density),
     pred.minimia = min(pred.density),

@@ -247,10 +247,14 @@ Ext_col_data_network<-newer_pa_datas%>%
   #filter(day  > 75 & day < 150)%>%
   #filter(day  > 150)%>%
   group_by(predator,prey,productivity,network.syn.lap,number.bottles,replicate,structure,media,year,day,volume.L,Pred.attack.rate) %>%
-  summarise(prey.dens=sum(ln.prey),pred.dens=sum(ln.pred),
+  # NOTE: manuscript used summarise() here, which in old dplyr returned one row per
+  # bottle-day (net.oc is per-bottle). reframe() reproduces that exactly; modern
+  # summarise() errors on the length-n net.oc. This makes regional occupancy the
+  # mean of raw bottle-day occupancy (matches manuscript Fig S2 / Table S2).
+  reframe(prey.dens=sum(ln.prey),pred.dens=sum(ln.pred),
             total.vol=sum(volume.L),
             av.nghbr.connect=mean(nghbr.connect),
-            prey.net.oc=if_else(sum(prey.oc)>0,1,0),pred.net.oc=if_else(sum(pred.oc)>0,1,0))%>%
+            prey.net.oc=if_else(prey.oc>0,1,0),pred.net.oc=if_else(pred.oc>0,1,0))%>%
   ungroup()%>%
   mutate(prey.unoccupied=if_else(prey.net.oc==1,0,1),prey.occupied=if_else(prey.net.oc==1,1,0),
          pred.unoccupied=if_else(pred.net.oc==1,0,1),pred.occupied=if_else(pred.net.oc==1,1,0))%>%
