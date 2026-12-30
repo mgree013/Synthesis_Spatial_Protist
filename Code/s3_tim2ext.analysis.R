@@ -1,5 +1,8 @@
 #Time to Extinction Analysis: Figure 2 and Table S1; Fig. S1
 ##################################################################################################################################
+if (!exists("loc.all", inherits = TRUE)) {
+  source("s0_load_data.R")
+}
 #Local
 
 loc.all$pred.prey.prod<-as.factor(loc.all$pred.prey.prod)

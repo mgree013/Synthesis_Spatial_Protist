@@ -16,6 +16,45 @@ Persistence Across Network Sizes and Structures
 - Holyoak 2014 — https://doi.org/10.5061/DRYAD.SC1PQ
 - Holyoak & Lawler 2014 — https://doi.org/10.5061/DRYAD.P1N86
 
+## Environment and Reproduction
+
+This project uses `renv` for R package version management. No TOML or additional
+package manifest is needed: `renv.lock` records the exact R environment and package
+versions, while `DESCRIPTION` declares the direct package dependencies.
+
+1. Install R 4.2.3 or newer.
+2. Open `Synthesis_Spatial_Portist.Rproj` in RStudio or open the repository in VS Code.
+3. From the repository root, restore the locked packages:
+
+```r
+setwd("Code")
+source("renv/activate.R")
+renv::restore(prompt = FALSE)
+```
+
+The raw data is loaded from `../Data/upd.datas.all.csv` relative to the `Code` directory.
+To use another copy of the CSV, set `SPATIAL_PROTIST_DATA` to its full path before running:
+
+```bash
+export SPATIAL_PROTIST_DATA="/absolute/path/to/upd.datas.all.csv"
+```
+
+Run every manuscript analysis and figure/table script in one process:
+
+```bash
+cd Code
+Rscript run_all.R
+```
+
+Verify the manuscript R² targets after the full pipeline:
+
+```bash
+Rscript -e 'source("run_all.R"); source("verify_manuscript.R")'
+```
+
+The verification currently checks local, regional, and network prey/predator R² values.
+A clean run should end with `MANUSCRIPT_R2_VERIFICATION_PASSED`.
+
 This project synthesizes protist predator-prey microcosm experiments to test how
 metacommunity size, spatial connectivity, productivity, and predator identity affect
 predator-prey persistence — measured through extinction times, colonization/extinction
@@ -33,7 +72,7 @@ by earlier ones.
 | `s0_load_data.R` | raw CSV | `Data`, `reg.all`, `reg.ext`, `loc.all`, `Datazz`, `new_pa_datas`, `newer_pa_datas`, `all_pa_dataz` |
 | `s1_plot_struct_syn.R` | none (standalone) | Fig. 1 network diagrams, `synch.datas` |
 | `s2_occupancy_analysis.R` | `newer_pa_datas`, `all_pa_dataz` (s0) | `occupnacy`, `Ext_col_data_network`, Fig. 3 & S2, Table S2 model sets |
-| `s3_tim2ext_analysis.R` | `loc.all`, `reg.all` (s0) | Fig. 2 & S1, Table S1 model sets |
+| `s3_tim2ext.analysis.R` | `loc.all`, `reg.all` (s0) | Fig. 2 & S1, Table S1 model sets |
 | `s4_ext_col_analysis.R` | `newer_pa_datas` (s0) | `Ext_col_data`, Fig. 4, 5 & S3, Table S3 model sets |
 | `s5_predicted_occupancy.R` | `newer_pa_datas`, `all_pa_dataz`, `reg.all` (s0), `occupnacy` (s2) | `Ext_col_data`, `pred_Ext_col_data`, `pred_network`, Fig. 6, Table S4 model sets |
 | `s6_trophic_anaysis.R` | `loc.all` (s0) | Fig. 7, Table 2 model sets |
@@ -51,13 +90,13 @@ no longer have a circular dependency. The only cross-script dependency is `s5` u
 | Figure | Content | Script |
 |---|---|---|
 | **Fig. 1** | 16 experimental network topologies | `s1_plot_struct_syn.R` |
-| **Fig. 2** | Local time to extinction, prey (a-d) & predator (e-h) vs. productivity/predator ID/meta size/connectivity | `s3_tim2ext_analysis.R` |
+| **Fig. 2** | Local time to extinction, prey (a-d) & predator (e-h) vs. productivity/predator ID/meta size/connectivity | `s3_tim2ext.analysis.R` |
 | **Fig. 3** | Local occupancy dynamics, prey (a-d) & predator (e-h) | `s2_occupancy_analysis.R` |
 | **Fig. 4** | Local colonization probability, prey (a-d) & predator (e-h) | `s4_ext_col_analysis.R` |
 | **Fig. 5** | Local extinction probability, prey (a-d) & predator (e-h) | `s4_ext_col_analysis.R` |
 | **Fig. 6** | Predicted-vs-observed occupancy (network a,b; local c,d) + colonization (e,f) + extinction (g,h) | `s5_predicted_occupancy.R` |
 | **Fig. 7** | Predator-prey occupancy by productivity × species pair (Euplotes-Tetrahymena, Didinium-Colpidium, Didinium-Paramecium) | `s6_trophic_anaysis.R` |
-| **Fig. S1** | Local (a,b) & regional (c,d) extinction counts, prey (a,c) & predator (b,d) | `s3_tim2ext_analysis.R` |
+| **Fig. S1** | Local (a,b) & regional (c,d) extinction counts, prey (a,c) & predator (b,d) | `s3_tim2ext.analysis.R` |
 | **Fig. S2** | Regional/network-level occupancy dynamics, prey (a-d) & predator (e-h) | `s2_occupancy_analysis.R` |
 | **Fig. S3** | Prey occupancy (a) & extinction probability (b) vs. local bottle volume (32mL vs 50mL) sensitivity check | `s4_ext_col_analysis.R` |
 
@@ -71,7 +110,7 @@ supplementary plots had no label at all and now do).
 |---|---|---|
 | **Table 1** | Experiment/network metadata (source, predator/prey, productivity, size, connectivity, bottle size/volume) | Manual — not code-generated |
 | **Table 2** | Trophic GLMs: prey occupancy ~ predator occupancy, per predator-prey × productivity combo (5 models vs. null) | `s6_trophic_anaysis.R` |
-| **Table S1** | GLM model sets: local time to prey/predator extinction (Poisson) | `s3_tim2ext_analysis.R` |
+| **Table S1** | GLM model sets: local time to prey/predator extinction (Poisson) | `s3_tim2ext.analysis.R` |
 | **Table S2** | GLM model sets: local & regional prey/predator occupancy (binomial) | `s2_occupancy_analysis.R` |
 | **Table S3** | GLM model sets: local prey/predator colonization & extinction probability (binomial) | `s4_ext_col_analysis.R` |
 | **Table S4** | Beta regression: observed vs. predicted occupancy, colonization/extinction vs. observed occupancy (local & network scale) | `s5_predicted_occupancy.R` |

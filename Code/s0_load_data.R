@@ -29,9 +29,28 @@ library(bbmle)
 
 
 ########################################################################################################################
-#setwd("~/Dropbox/Users/matthewdouglasgreen/Dropbox/Manuscipts/Protist_Meta_Spatial_structure/Synthesis_Spatial_Portist")
-getwd()
-Data=read.csv("~/Dropbox/Manuscipts/Protist_Meta_Spatial_structure/Synthesis_Spatial_Protist/Data/upd.datas.all.csv")
+project_root <- normalizePath(getwd(), winslash = "/", mustWork = FALSE)
+ofile <- tryCatch(sys.frame(1)$ofile, error = function(e) NULL)
+if (!is.null(ofile) && nzchar(ofile)) {
+  project_root <- dirname(normalizePath(ofile, winslash = "/", mustWork = TRUE))
+} else if (!file.exists(file.path(project_root, "s0_load_data.R"))) {
+  project_root <- normalizePath(".", winslash = "/")
+}
+
+data_candidates <- c(
+  Sys.getenv("SPATIAL_PROTIST_DATA"),
+  file.path(project_root, "..", "Data", "upd.datas.all.csv"),
+  file.path(project_root, "Data", "upd.datas.all.csv"),
+  "~/Dropbox/Manuscipts/Protist_Meta_Spatial_structure/Synthesis_Spatial_Protist/Data/upd.datas.all.csv"
+)
+data_candidates <- path.expand(data_candidates[nzchar(data_candidates)])
+data_file <- data_candidates[file.exists(data_candidates)][1]
+if (is.na(data_file)) {
+  stop("Could not find upd.datas.all.csv. Set SPATIAL_PROTIST_DATA to its full path.")
+}
+
+Data <- read.csv(data_file)
+cat("Loaded data:", data_file, "\n")
 summary(Data)
 str(Data)
 

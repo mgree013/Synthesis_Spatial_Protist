@@ -1,6 +1,16 @@
 #Predicted Occupancy
 
 #Figure 6 and Table S4
+# Standalone dependency guard: s5 needs shared data and the manuscript occupancy object.
+if (!exists("Data", inherits = TRUE) || !exists("newer_pa_datas", inherits = TRUE)) {
+  source("s0_load_data.R")
+}
+if (!exists("occupnacy", inherits = TRUE)) {
+  source("s2_occupancy_analysis.R")
+}
+if (!exists("reg.all", inherits = TRUE)) {
+  stop("s5 requires reg.all; run s0 first or rerun s2_occupancy_analysis.R")
+}
 ###########################################################################################################################################################################
 #1)Local Scale
 # Datazz / all_pa_dataz / new_pa_datas / newer_pa_datas are now built in s0_load_data.R
@@ -34,7 +44,7 @@ Ext_col_data<-newer_pa_datas%>%
     colonization_prob_prey=sum(colonization_col_prey)/sum(colonization_col_prey+non_colonization_col_prey), extinction_prob_prey=sum(extinction_col_prey)/sum(extinction_col_prey+non_extinction_col_prey),
     ext_colon_ratio_pred=extinction_prob_pred/colonization_prob_pred,ext_colon_ratio_prey=extinction_prob_prey/colonization_prob_prey,
     pred.prey.oc=colonization_prob_prey/(extinction_prob_prey+colonization_prob_prey),pred.pred.oc=colonization_prob_pred/(extinction_prob_pred+colonization_prob_pred))%>%
-  left_join(all_pa_dataz, by="newID")
+  left_join(all_pa_dataz, by="newID", relationship="many-to-many")
 
 Ext_col_data<-Ext_col_data%>%
   mutate(log.number.bottles=log(number.bottles+1))%>%
@@ -43,7 +53,7 @@ Ext_col_data<-Ext_col_data%>%
   filter(nghbr.connect>0)
 
 pred_Ext_col_data<-Ext_col_data%>%
-  left_join(occupnacy, by="newID")%>%
+  left_join(occupnacy, by="newID", relationship="many-to-many")%>%
   filter(pred.pred.oc>0)%>%
   filter(pred.prey.oc>0)%>%
   filter(pred.pred.oc<1)%>%
@@ -206,7 +216,7 @@ pred_network<-newer_pa_datas%>%
     ext_colon_ratio_pred=(extinction_prob_pred/colonization_prob_pred),ext_colon_ratio_prey=(extinction_prob_prey/colonization_prob_prey),
     pred.prey.oc=1-((extinction_prob_prey/colonization_prob_prey)/first(lambda_m)),
     pred.pred.oc=1-((extinction_prob_pred/colonization_prob_pred)/first(lambda_m)))%>%
-  full_join(reg.all, by=c("predator","prey","productivity","network.syn.lap","number.bottles","replicate","structure","media","year", "prey.oc", "pred.oc"))%>%
+  full_join(reg.all, by=c("predator","prey","productivity","network.syn.lap","number.bottles","replicate","structure","media","year", "prey.oc", "pred.oc"), relationship="many-to-many")%>%
   dplyr::distinct(structure,replicate, .keep_all = T)#%>%
 
 

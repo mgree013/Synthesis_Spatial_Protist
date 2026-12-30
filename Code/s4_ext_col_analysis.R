@@ -1,6 +1,9 @@
 #Ext-Col Analysis
 
 #Figure 4 and 5, Table S3; Fig. S3
+if (!exists("Data", inherits = TRUE) || !exists("newer_pa_datas", inherits = TRUE)) {
+  source("s0_load_data.R")
+}
 ##############################################################################################################################
 # Datazz / new_pa_datas / newer_pa_datas are now built in s0_load_data.R
 Ext_col_data<-newer_pa_datas%>%
@@ -35,7 +38,7 @@ Ext_col_data<-newer_pa_datas%>%
     colonization_prob_prey=sum(colonization_col_prey)/sum(colonization_col_prey+non_colonization_col_prey), extinction_prob_prey=sum(extinction_col_prey)/sum(extinction_col_prey+non_extinction_col_prey),
     ext_colon_ratio_pred=extinction_prob_pred/colonization_prob_pred,ext_colon_ratio_prey=extinction_prob_prey/colonization_prob_prey,
     pred.prey.oc=colonization_prob_prey/(extinction_prob_prey+colonization_prob_prey),pred.pred.oc=colonization_prob_pred/(extinction_prob_pred+colonization_prob_pred))%>%
-  left_join(all_pa_dataz, by="newID")
+  left_join(all_pa_dataz, by="newID", relationship="many-to-many")
 
 Ext_col_data<-Ext_col_data%>%
   mutate(log.number.bottles=log(number.bottles+1))%>%

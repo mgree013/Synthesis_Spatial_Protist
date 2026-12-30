@@ -1,6 +1,9 @@
 #2) Occupancy
 
 #Occupancy analysis Figure 3 and Table S2; Fig. S2
+if (!exists("Data", inherits = TRUE) || !exists("newer_pa_datas", inherits = TRUE)) {
+  source("s0_load_data.R")
+}
 ##############################################################################################################################
 occupnacy<-newer_pa_datas%>%
   filter(day > 3 & day < 75)%>%
@@ -14,7 +17,10 @@ occupnacy<-newer_pa_datas%>%
             prey.oc=prey.occupany/n,pred.oc=pred.occupany/n,
             prey.non.oc=prey.absence/n,pred.non.oc=pred.absence/n,
             prey=prey.absence/prey.occupany,prey1=prey.occupany/prey.absence)%>%
-  left_join(all_pa_dataz, by="newID")%>%
+  # Legacy manuscript join: preserve the original many-to-many bottle metadata
+  # composition. A collision-free key should not be substituted without rerunning
+  # every manuscript model because this join is part of the published data basis.
+  left_join(all_pa_dataz, by="newID", relationship="many-to-many")%>%
   mutate(log.number.bottles=log(number.bottles+1))%>%
   mutate(log.network.syn.lap=log(network.syn.lap+1))%>%
   mutate(pred.size=log(Pred.size+1))%>%
@@ -118,7 +124,13 @@ opp2<-occupnacy%>%
   theme(axis.line = element_line(colour = "black"),panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
         panel.border = element_blank(),panel.background = element_blank())+ theme(legend.position = "none")+ theme(axis.text.x = element_text(face = "italic"))
 
-cowplot::plot_grid(op2,opp2,a,c,op1,opp1,d,f,nrow=2)
+fig3_occ <- cowplot::ggdraw() +
+  cowplot::draw_label("Figure 3:", x = 0, y = 1, hjust = 0, vjust = 1, fontface = "bold") +
+  cowplot::draw_plot(cowplot::plot_grid(op2,opp2,a,c,op1,opp1,d,f,nrow=2), x = 0.02, y = 0.03, width = 0.96, height = 0.92)
+
+fig3_occ
+
+ggsave("fig3_verify.png", fig3_occ, width = 8.5, height = 11, units = "in", dpi = 150)
 
 
 ################################################################################################################################################
