@@ -1,0 +1,11 @@
+"predator_prey","productivity","response","model","dAIC","df","weight","R2"
+"Euplotes-Tetrahymena","Low","prey.oc","~pred.oc",0,2,0.993940198508416,0.28
+"Euplotes-Tetrahymena","Low","prey.oc","~1",10.2,1,0.00605980149158425,0
+"Euplotes-Tetrahymena","High","prey.oc","~pred.oc",2,2,0.268941421369995,0.01
+"Euplotes-Tetrahymena","High","prey.oc","~1",0,1,0.731058578630005,0
+"Didinium-Colpidium","Medium","prey.oc","~pred.oc",0,2,1,0.32
+"Didinium-Colpidium","Medium","prey.oc","~1",71.7,1,2.22044604925031e-16,0
+"Didinium-Paramecium","Low","prey.oc","~pred.oc",0,2,0.999999999975929,0.5
+"Didinium-Paramecium","Low","prey.oc","~1",48.9,1,2.40714115307128e-11,0
+"Didinium-Paramecium","High","prey.oc","~pred.oc",0,2,0.997,0.28
+"Didinium-Paramecium","High","prey.oc","~1",11.6,1,0.003,0

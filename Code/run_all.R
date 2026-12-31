@@ -24,6 +24,43 @@ if (!is.null(ofile) && nzchar(ofile)) {
 }
 setwd(project_root)
 
+figures_dir <- file.path(project_root, "..", "Figs")
+tables_dir <- file.path(project_root, "..", "Tables")
+dir.create(figures_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(tables_dir, recursive = TRUE, showWarnings = FALSE)
+figures_dir <- normalizePath(figures_dir, winslash = "/", mustWork = TRUE)
+tables_dir <- normalizePath(tables_dir, winslash = "/", mustWork = TRUE)
+
+save_figure <- function(name, plot, width = 8.5, height = 11) {
+  pdf_path <- file.path(figures_dir, paste0(name, ".pdf"))
+  png_path <- file.path(figures_dir, paste0(name, ".png"))
+  ggplot2::ggsave(pdf_path, plot, width = width, height = height, units = "in")
+  ggplot2::ggsave(png_path, plot, width = width, height = height, units = "in", dpi = 300)
+  cat("Saved figure:", pdf_path, "and", png_path, "\n")
+}
+
+save_base_figure <- function(name, draw, width = 8.5, height = 11) {
+  pdf_path <- file.path(figures_dir, paste0(name, ".pdf"))
+  png_path <- file.path(figures_dir, paste0(name, ".png"))
+  grDevices::pdf(pdf_path, width = width, height = height)
+  tryCatch(draw(), finally = grDevices::dev.off())
+  grDevices::png(png_path, width = width, height = height, units = "in", res = 300)
+  tryCatch(draw(), finally = grDevices::dev.off())
+  cat("Saved figure:", pdf_path, "and", png_path, "\n")
+}
+
+save_table <- function(name, table) {
+  table <- as.data.frame(table, check.names = FALSE)
+  model_names <- rownames(table)
+  if (nrow(table) > 0 && !is.null(model_names) &&
+      !identical(model_names, as.character(seq_len(nrow(table))))) {
+    table <- data.frame(model = model_names, table, check.names = FALSE)
+  }
+  table_path <- file.path(tables_dir, paste0(name, ".csv"))
+  utils::write.csv(table, table_path, row.names = FALSE)
+  cat("Saved table:", table_path, "\n")
+}
+
 source_file <- function(file_name) {
   script_file <- normalizePath(file.path(project_root, file_name), winslash = "/", mustWork = TRUE)
   cat("Sourcing", basename(script_file), "\n")
@@ -50,5 +87,9 @@ source_file("s5_predicted_occupancy.R")
 
 # 7. Trophic analysis; uses loc.all from s3
 source_file("s6_trophic_anaysis.R")
+
+if (exists("table2_manuscript", inherits = TRUE)) {
+  save_table("Table2", table2_manuscript)
+}
 
 cat("MANUSCRIPT_PIPELINE_COMPLETE\n")

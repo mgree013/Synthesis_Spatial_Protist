@@ -130,7 +130,9 @@ fig3_occ <- cowplot::ggdraw() +
 
 fig3_occ
 
-ggsave("fig3_verify.png", fig3_occ, width = 8.5, height = 11, units = "in", dpi = 150)
+if (exists("save_figure", mode = "function", inherits = TRUE)) {
+  save_figure("Fig3", fig3_occ, width = 11, height = 8.5)
+}
 
 
 ################################################################################################################################################
@@ -161,6 +163,9 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+nghbr.connect+as.factor(
 nullmod<-glm(y~1,family=binomial(link="logit"),data=occupnacy)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS2_local_prey_occupancy", reported.table2)
+}
 reported.table2
 
 plot_model(mod14)
@@ -219,6 +224,9 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+nghbr.connect+as.factor(
 nullmod<-glm(y~1,family=binomial(link="logit"),data=occupnacy)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS2_local_predator_occupancy", reported.table2)
+}
 reported.table2
 
 plot_model(mod14)
@@ -367,7 +375,10 @@ f<-Ext_col_data_network%>%
         panel.border = element_blank(),panel.background = element_blank())#+ theme(legend.position = "none")
 
 
-cowplot::plot_grid(prey.a,prey.atk.a,a,c,pred.a,pred.atk.a,d,f,nrow=2)
+fig_s2 <- cowplot::plot_grid(prey.a,prey.atk.a,a,c,pred.a,pred.atk.a,d,f,nrow=2)
+if (exists("save_figure", mode = "function", inherits = TRUE)) {
+  save_figure("FigS2", fig_s2, width = 11, height = 8.5)
+}
 
 
 ##########################################################################
@@ -399,6 +410,9 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+av.nghbr.connect+as.fact
 nullmod<-glm(y~1,family=binomial(link="logit"),data=Ext_col_data_network)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS2_regional_prey_occupancy", reported.table2)
+}
 reported.table2
 
 plot_model(mod14)
@@ -457,6 +471,9 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+av.nghbr.connect+as.fact
 nullmod<-glm(y~1,family=binomial(link="logit"),data=Ext_col_data_network)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS2_regional_predator_occupancy", reported.table2)
+}
 reported.table2
 
 plot_model(mod14)

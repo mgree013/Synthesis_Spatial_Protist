@@ -27,7 +27,7 @@ loc.all.plot <- transform(
   Nester = ifelse(pred.attack == "Euplotes-Tetrahymena", "Predator-Prey", "Predator-Prey"),
   Nester.2 = ifelse(productivity == "Low", "Productivity", "Productivity"))
 
-loc.all.plot%>%
+fig7 <- loc.all.plot%>%
   ggplot(aes(x=pred.oc,y=prey.oc, colour=interaction(productivity,pred.attack)))+
   geom_point()+
   geom_smooth(data=filter(loc.all.plot,productivity=="Low"& pred.attack=="Euplotes-Tetrahymena"),  method = "lm")+
@@ -43,7 +43,11 @@ loc.all.plot%>%
   xlab("Predator Occupancy")+ylab("Prey Occupancy")+
   theme_bw()+ theme(panel.grid.major = element_blank(),panel.grid.minor = element_blank(),panel.border = element_rect(colour = "black"))+
   theme(legend.position = "none")+facet_nested(Nester+ pred.attack~ Nester.2+ productivity)+ theme(strip.text.y = element_text(face = "italic"))
-  
+
+if (exists("save_figure", mode = "function", inherits = TRUE)) {
+  save_figure("Fig7", fig7, width = 8.5, height = 8.5)
+}
+
 #Organaize pred/prod combos (needed by the plots below and the GLMs further down)
 did_para_high<-loc.all%>%
   filter(productivity==1.28)%>%

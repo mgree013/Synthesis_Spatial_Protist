@@ -107,7 +107,10 @@ e8<-loc.all%>%
   theme_bw()+ theme(panel.grid.major = element_blank(),panel.grid.minor = element_blank(),panel.border = element_rect(colour = "black"))+
   theme(legend.position = "none")
 
-cowplot::plot_grid(e1,p1,e2,e4,e5,p5,e6,e8, nrow=2)
+fig2 <- cowplot::plot_grid(e1,p1,e2,e4,e5,p5,e6,e8, nrow=2)
+if (exists("save_figure", mode = "function", inherits = TRUE)) {
+  save_figure("Fig2", fig2, width = 11, height = 8.5)
+}
 
 
 loc.all%>%
@@ -154,6 +157,9 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+nghbr.connect+as.factor(
 nullmod<-glm(y~1,family=poisson(link="log"),data=loc.all)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS1_local_prey_extinction", reported.table2)
+}
 reported.table2
 
 #plot_model(mod14)
@@ -216,6 +222,9 @@ summary(mod14)
 nullmod<-glm(y~1,family=poisson(link="log"),data=loc.all)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS1_local_predator_extinction", reported.table2)
+}
 reported.table2
 
 plot_model(mod14)
@@ -296,6 +305,9 @@ s1d<-reg.all%>%
   theme(legend.position = "none")
 
 
-cowplot::plot_grid(s1a,s1b,s1c,s1d, nrow=2)
+fig_s1 <- cowplot::plot_grid(s1a,s1b,s1c,s1d, nrow=2)
+if (exists("save_figure", mode = "function", inherits = TRUE)) {
+  save_figure("FigS1", fig_s1, width = 8.5, height = 8.5)
+}
 
 ################################################################################################################################################

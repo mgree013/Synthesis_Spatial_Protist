@@ -73,7 +73,10 @@ supp.b<-Ext_col_data%>%
   theme_bw()+ theme(panel.grid.major = element_blank(),panel.grid.minor = element_blank(),panel.border = element_rect(colour = "black"))+
   theme(legend.position = "none")
 
-cowplot::plot_grid(supp.a, supp.b)
+fig_s3 <- cowplot::plot_grid(supp.a, supp.b)
+if (exists("save_figure", mode = "function", inherits = TRUE)) {
+  save_figure("FigS3", fig_s3, width = 11, height = 8.5)
+}
 
 dog<-aov(extinction_prob_prey~as.factor(Local_volume),Ext_col_data)
 summary(dog)
@@ -201,7 +204,10 @@ prey.ext.atk.plot<-Ext_col_data%>%
         panel.border = element_blank(),panel.background = element_blank())+ theme(legend.position = "none")+ theme(axis.text.x = element_text(face = "italic"))
 
 #Figure 5
-cowplot::plot_grid(prey.ext.plot,prey.ext.atk.plot,a,c,pred.ext.plot,pred.ext.atk.plot,d,f, nrow=2)
+fig5 <- cowplot::plot_grid(prey.ext.plot,prey.ext.atk.plot,a,c,pred.ext.plot,pred.ext.atk.plot,d,f, nrow=2)
+if (exists("save_figure", mode = "function", inherits = TRUE)) {
+  save_figure("Fig5", fig5, width = 11, height = 8.5)
+}
 
 #Colonization Plots
 
@@ -284,7 +290,10 @@ f<-Ext_col_data%>%
         panel.border = element_blank(),panel.background = element_blank())#+ theme(legend.position = "none")
 
 #Figure 4
-cowplot::plot_grid(prey.col.plot,prey.col.atk.plot,a,c,pred.col.plot,pred.col.atk.plot,d,f, nrow=2)
+fig4 <- cowplot::plot_grid(prey.col.plot,prey.col.atk.plot,a,c,pred.col.plot,pred.col.atk.plot,d,f, nrow=2)
+if (exists("save_figure", mode = "function", inherits = TRUE)) {
+  save_figure("Fig4", fig4, width = 11, height = 8.5)
+}
 
 ################################################################################################################################################
 ################################################################################################################################################
@@ -314,6 +323,9 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+nghbr.connect+as.factor(
 nullmod<-glm(y~1,family=binomial(link="logit"),data=Ext_col_data)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS3_local_prey_colonization", reported.table2)
+}
 reported.table2
 
 plot_model(mod14)
@@ -370,6 +382,9 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+nghbr.connect+as.factor(
 nullmod<-glm(y~1,family=binomial(link="logit"),data=Ext_col_data)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS3_local_predator_colonization", reported.table2)
+}
 reported.table2
 
 plot_model(mod14)
@@ -425,6 +440,9 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+nghbr.connect+as.factor(
 nullmod<-glm(y~1,family=binomial(link="logit"),data=Ext_col_data)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS3_local_prey_extinction", reported.table2)
+}
 reported.table2
 
 plot_model(mod14)
@@ -481,6 +499,9 @@ mod14<-glm(y~as.factor(productivity)+log.number.bottles+nghbr.connect+as.factor(
 nullmod<-glm(y~1,family=binomial(link="logit"),data=Ext_col_data)
 
 reported.table2 <- bbmle::AICtab(mod0,mod1,mod2,mod3,mod4,mod5,mod6,mod7,mod8,mod9,mod10,mod11,mod12,mod13,mod14,nullmod,weights = TRUE, sort = F)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS3_local_predator_extinction", reported.table2)
+}
 reported.table2
 
 plot_model(mod14)

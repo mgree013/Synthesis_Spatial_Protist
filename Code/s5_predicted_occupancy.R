@@ -74,6 +74,9 @@ pred_Ext_col_data<-Ext_col_data%>%
 dog<-betareg(prey.oc~pred.prey.oc, data=pred_Ext_col_data)
 dog1<-betareg(prey.oc~1, data=pred_Ext_col_data)
 reported.table2<-bbmle::AICtab(dog1,dog,weights = TRUE, sort = T)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS4_local_prey_predicted_occupancy", reported.table2)
+}
 reported.table2
 performance::r2(dog)
 pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
@@ -94,6 +97,9 @@ preda<-pred_Ext_col_data%>%
 dog<-betareg(pred.oc~pred.pred.oc, data=pred_Ext_col_data)
 dog1<-betareg(pred.oc~1, data=pred_Ext_col_data)
 reported.table2<-bbmle::AICtab(dog1,dog,weights=T)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS4_local_predator_predicted_occupancy", reported.table2)
+}
 reported.table2
 performance::r2(dog)
 pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
@@ -114,6 +120,9 @@ predb<-pred_Ext_col_data%>%
 dog<-betareg(colonization_prob_prey~prey.oc, data=pred_Ext_col_data)
 dog1<-betareg(colonization_prob_prey~1, data=pred_Ext_col_data)
 reported.table2<-bbmle::AICtab(dog1,dog,weights=T)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS4_local_prey_colonization", reported.table2)
+}
 reported.table2
 performance::r2(dog)
 pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
@@ -133,6 +142,9 @@ predc<-pred_Ext_col_data%>%
 dog<-betareg(colonization_prob_pred~pred.oc, data=pred_Ext_col_data)
 dog1<-betareg(colonization_prob_pred~1, data=pred_Ext_col_data)
 reported.table2<-bbmle::AICtab(dog1,dog)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS4_local_predator_colonization", reported.table2)
+}
 reported.table2
 performance::r2(dog)
 pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
@@ -153,6 +165,9 @@ predd<-pred_Ext_col_data%>%
 dog<-betareg(extinction_prob_prey~prey.oc, data=pred_Ext_col_data)
 dog1<-betareg(extinction_prob_prey~1, data=pred_Ext_col_data)
 reported.table2<-bbmle::AICtab(dog1,dog,weights=T)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS4_local_prey_extinction", reported.table2)
+}
 reported.table2
 performance::r2(dog)
 pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
@@ -172,6 +187,9 @@ prede<-pred_Ext_col_data%>%
 dog<-betareg(extinction_prob_pred~pred.oc, data=pred_Ext_col_data)
 dog1<-betareg(extinction_prob_pred~1, data=pred_Ext_col_data)
 reported.table2<-bbmle::AICtab(dog1,dog,weights=T)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS4_local_predator_extinction", reported.table2)
+}
 reported.table2
 performance::r2(dog)
 pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
@@ -258,6 +276,9 @@ Ext_col_data_network_analysis<-pred_network%>%
 dog<-betareg(pred.prey.oc~prey.oc, data=Ext_col_data_network_analysis)
 dog1<-betareg(pred.prey.oc~1, data=Ext_col_data_network_analysis)
 reported.table2<-bbmle::AICtab(dog1,dog,weights=T)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS4_network_prey_predicted_occupancy", reported.table2)
+}
 reported.table2
 performance::r2(dog)
 pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
@@ -265,6 +286,9 @@ pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
 dog<-betareg(pred.pred.oc~pred.oc, data=Ext_col_data_network_analysis)
 dog1<-betareg(pred.pred.oc~1, data=Ext_col_data_network_analysis)
 reported.table2<-bbmle::AICtab(dog1,dog,weights=T)
+if (exists("save_table", mode = "function", inherits = TRUE)) {
+  save_table("TableS4_network_predator_predicted_occupancy", reported.table2)
+}
 reported.table2
 performance::r2(dog)
 pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
@@ -272,4 +296,7 @@ pseudoR1 <- ((dog$null.deviance-dog$deviance)/dog$null.deviance)
 ##############################################################################################################################
 #Predicted prey and predator occupancy at network level and local  scales
 #Figure 6
-cowplot::plot_grid(preda_net,predb_net,preda,predb,predc,predd,prede,predf,nrow=4)
+fig6 <- cowplot::plot_grid(preda_net,predb_net,preda,predb,predc,predd,prede,predf,nrow=4)
+if (exists("save_figure", mode = "function", inherits = TRUE)) {
+  save_figure("Fig6", fig6, width = 8.5, height = 11)
+}
