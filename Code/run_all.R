@@ -1,12 +1,6 @@
 # Reproduce the synthesis manuscript figures and tables.
 # Run with: Rscript run_all.R
 
-source_file <- function(file_name) {
-  script_file <- normalizePath(file_name, winslash = "/", mustWork = TRUE)
-  cat("Sourcing", basename(script_file), "\n")
-  sys.source(script_file, envir = globalenv())
-}
-
 project_root <- getwd()
 ofile <- tryCatch(sys.frame(1)$ofile, error = function(e) NULL)
 if (!is.null(ofile) && nzchar(ofile)) {
@@ -15,10 +9,26 @@ if (!is.null(ofile) && nzchar(ofile)) {
   args <- commandArgs(trailingOnly = FALSE)
   file_arg <- args[grepl("^--file=", args)]
   if (length(file_arg) == 1) {
-    project_root <- dirname(normalizePath(sub("^--file=", "", file_arg), winslash = "/", mustWork = TRUE))
+    script_path <- sub("^--file=", "", file_arg)
+    if (file.exists(script_path)) {
+      project_root <- dirname(normalizePath(script_path, winslash = "/", mustWork = TRUE))
+    }
+  }
+  if (!file.exists(file.path(project_root, "s0_load_data.R")) &&
+      interactive() && requireNamespace("rstudioapi", quietly = TRUE)) {
+    active_file <- tryCatch(rstudioapi::getActiveDocumentContext()$path, error = function(e) "")
+    if (nzchar(active_file) && file.exists(active_file)) {
+      project_root <- dirname(normalizePath(active_file, winslash = "/", mustWork = TRUE))
+    }
   }
 }
 setwd(project_root)
+
+source_file <- function(file_name) {
+  script_file <- normalizePath(file.path(project_root, file_name), winslash = "/", mustWork = TRUE)
+  cat("Sourcing", basename(script_file), "\n")
+  sys.source(script_file, envir = globalenv())
+}
 
 # 1. Shared data objects
 source_file("s0_load_data.R")
